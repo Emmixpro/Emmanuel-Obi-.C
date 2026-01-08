@@ -1,0 +1,676 @@
+/* 
+  4K Professional Portfolio Design System 
+  Theme: Ultra-clean, High Clarity, Restrained, High-DPI Optimized
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700&display=swap');
+
+:root {
+    /* Colors */
+    --bg-color: #ffffff;
+    --bg-alt: #f8f9fa;
+    --text-main: #111111;
+    /* Slightly darker for contrast on 4K */
+    --text-muted: #555555;
+    --accent: #2d55ff;
+    --accent-hover: #1a3fd6;
+    --border-light: #e5e5e5;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+
+    /* Spacing */
+    --container-width: 1800px;
+    /* Increased for 4K */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2.5rem;
+    /* Larger standard gap */
+    --spacing-lg: 5rem;
+    --spacing-xl: 10rem;
+
+    /* Typography */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.dark-mode .card,
+body.dark-mode .project-card,
+body.dark-mode .nav-links {
+    background: #111;
+    border-color: #222;
+}
+
+/* Explicitly fix internal style override for Project Preview */
+body.dark-mode .project-preview {
+    background-color: #111111 !important;
+    color: #a0a0a0 !important;
+    border-color: #222 !important;
+}
+
+/* Dark Mode Theme */
+body.dark-mode {
+    --bg-color: #0a0a0a;
+    --bg-alt: #111111;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-light: #222222;
+    --glass-bg: rgba(10, 10, 10, 0.85);
+
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(45, 85, 255, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 85% 90%, rgba(45, 85, 255, 0.08) 0%, transparent 25%);
+}
+
+/* Fix for inline-styled content in Home Page */
+body.dark-mode div[style*="background: var(--bg-alt)"] {
+    background: #111111 !important;
+    border-color: #222 !important;
+}
+
+/* Lightbox Styles */
+#lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark semi-transparent background */
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out;
+}
+
+#lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 4px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: default;
+}
+
+#lightbox.active img {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 3rem;
+    cursor: pointer;
+    font-family: sans-serif;
+    transition: transform 0.2s;
+}
+
+.lightbox-close:hover {
+    transform: scale(1.1);
+    color: var(--accent);
+}
+
+body.dark-mode .form-input::placeholder,
+body.dark-mode .form-textarea::placeholder {
+    color: #ffffff;
+    /* White in Dark Mode */
+    opacity: 0.7;
+}
+
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Behind everything */
+    pointer-events: none;
+    /* Let clicks pass through */
+}
+
+/* Toggle Switch */
+.theme-toggle {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    margin-left: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.theme-toggle:hover {
+    color: var(--accent);
+    transform: rotate(15deg);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* 4K Optimization: Larger base font of 20px on huge screens */
+@media (min-width: 2560px) {
+    html {
+        font-size: 20px;
+    }
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    /* Subtle premium gradient mesh for depth - 4K Element */
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(45, 85, 255, 0.03) 0%, transparent 25%),
+        radial-gradient(circle at 85% 90%, rgba(45, 85, 255, 0.03) 0%, transparent 25%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.7;
+    /* Increased line height for readability on large screens */
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Typography Tools */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 6rem);
+    /* Adjusted clamp for mobile */
+    margin-bottom: var(--spacing-sm);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 4rem);
+    /* Adjusted clamp for mobile */
+    margin-bottom: var(--spacing-md);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: var(--spacing-sm);
+}
+
+p {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    max-width: 65ch;
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-smooth);
+}
+
+/* Layout Utilities */
+.container {
+    width: 90%;
+    /* Standard width */
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-sm);
+}
+
+.section {
+    padding: var(--spacing-xl) 0;
+}
+
+.grid {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+/* Navigation */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--spacing-md) 0;
+    background: var(--glass-bg);
+    /* Glassmorphism */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    /* Extremely subtle border */
+    transition: var(--transition-smooth);
+}
+
+header.scrolled {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--border-light);
+    background: rgba(255, 255, 255, 0.98);
+}
+
+/* Dark Mode Header Scroll Fix */
+body.dark-mode header.scrolled {
+    background: rgba(10, 10, 10, 0.98);
+    border-color: #222;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    z-index: 1002;
+    /* Ensure logo stays above mobile menu */
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-main);
+}
+
+/* Animated Underline for Nav */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--accent);
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* Mobile Hamburger Style */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    -webkit-transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+    background-color: var(--text-main);
+}
+
+/* Home - Hero */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--spacing-xl);
+}
+
+.hero-content {
+    max-width: 1200px;
+}
+
+.role-tag {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background: rgba(45, 85, 255, 0.06);
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+.hero-headline {
+    margin-bottom: var(--spacing-md);
+    font-weight: 800;
+}
+
+.hero-sub {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.btn-group {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.btn {
+    padding: 1.2rem 2.8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    font-size: 1.125rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.02em;
+}
+
+.btn-primary {
+    background-color: var(--text-main);
+    color: #fff;
+    border: 1px solid var(--text-main);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(45, 85, 255, 0.25);
+    /* 4K Pop */
+}
+
+/* User Request: Make "Send Message" (Primary Button) text BLACK in Dark Mode */
+body.dark-mode .btn-primary {
+    color: #000000;
+    font-weight: 700;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-main);
+    background-color: var(--bg-alt);
+    transform: translateY(-3px);
+}
+
+/* Services Cards - Premium Look */
+.card {
+    background: #fff;
+    padding: 3rem;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+    border: 1px solid var(--border-light);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    /* Deep shadow for 4K */
+}
+
+.card-title {
+    font-size: 1.75rem;
+    margin-bottom: 1.2rem;
+}
+
+/* Form Styles - High Clarity & Bold Placeholders */
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 1.2rem;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    transition: var(--transition-smooth);
+    background: #fafafa;
+    color: var(--text-main);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    font-weight: 600;
+    color: #333333;
+    /* Dark/Black in Light Mode as requested */
+    opacity: 1;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(45, 85, 255, 0.08);
+    /* Focus ring */
+}
+
+/* Fix Dark Mode Focus State */
+body.dark-mode .form-input:focus,
+body.dark-mode .form-textarea:focus {
+    background: #222;
+    /* Keep it dark */
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(45, 85, 255, 0.2);
+}
+
+/* Animations */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.stagger-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.stagger-delay-3 {
+    transition-delay: 0.3s;
+}
+
+/* Footer */
+/* Footer */
+footer {
+    padding: var(--spacing-lg) 0;
+    border-top: 1px solid var(--border-light);
+    margin-top: var(--spacing-xl);
+    text-align: center;
+    /* Ensure centering */
+    background: #fafafa;
+    display: flex;
+    /* Flexbox for absolute centering assurance */
+    justify-content: center;
+    align-items: center;
+}
+
+body.dark-mode footer {
+    background: var(--bg-alt);
+    /* #111 in dark mode */
+    border-color: var(--border-light);
+}
+
+/* Responsive Logic - Mobile First Refinement */
+@media (max-width: 1024px) {
+    .container {
+        width: 94%;
+    }
+
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --spacing-md: 2rem;
+        --spacing-lg: 3rem;
+        --spacing-xl: 5rem;
+    }
+
+    /* Grid Collapsing */
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Typography Scaling for Mobile */
+    h1 {
+        font-size: 2.5rem !important;
+    }
+
+    h2 {
+        font-size: 2rem !important;
+    }
+
+    .hero-sub {
+        font-size: 1.1rem;
+    }
+
+    /* Navigation - Mobile Drawer */
+    .hamburger {
+        display: block;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        gap: 0;
+        flex-direction: column;
+        background-color: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        width: 100%;
+        height: 100vh;
+        text-align: center;
+        transition: 0.3s;
+        padding-top: 6rem;
+        /* Space for X button */
+        z-index: 1001;
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links li {
+        margin: 1.5rem 0;
+    }
+
+    .nav-links a {
+        font-size: 1.5rem;
+    }
+
+    /* Adjust spacing */
+    .section {
+        padding: var(--spacing-md) 0;
+    }
+
+    /* Ensure first section clears fixed header on mobile */
+    main>.section:first-of-type {
+        padding-top: 120px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 150px;
+        padding-bottom: 50px;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

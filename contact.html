@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Emmanuel Obi .C</title>
+    <meta name="description" content="Contact Emmanuel Obi .C for professional web development inquiries.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-form {
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1.2rem;
+            /* Consistent with 4K style */
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            transition: var(--transition-smooth);
+            background: var(--bg-alt);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(45, 85, 255, 0.05);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-methods {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-right: 2rem;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        .secondary-contacts {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .secondary-contacts a {
+            margin-right: 1.5rem;
+            color: var(--text-muted);
+            text-decoration: underline;
+            text-decoration-color: transparent;
+        }
+
+        .secondary-contacts a:hover {
+            color: var(--text-main);
+            text-decoration-color: var(--text-main);
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Emmanuel Obi .C</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="capabilities.html">Capabilities</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <span class="role-tag fade-in-up">Full-Stack Web Developer & Designer</span>
+                <h2 class="fade-in-up stagger-delay-1">Start a Conversation</h2>
+
+                <div class="grid grid-2 fade-in-up stagger-delay-2">
+                    <!-- Contact Form -->
+                    <div class="contact-form">
+                        <form action="mailto:emmanuelobi933@gmail.com" method="post" enctype="text/plain">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="Your Name"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-input"
+                                    placeholder="email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" name="message" class="form-textarea"
+                                    placeholder="Tell me about your project..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div style="padding-left: var(--spacing-md);">
+                        <div style="margin-bottom: 3rem;">
+                            <h3>Email</h3>
+                            <a href="mailto:emmanuelobi933@gmail.com" class="contact-link"
+                                style="font-size: 1.5rem; font-weight: 600;">emmanuelobi933@gmail.com</a>
+                            <p style="margin-top: 0.5rem; opacity: 0.8;">For inquiries, collaborations, and project
+                                discussions.</p>
+                        </div>
+
+                        <div style="margin-bottom: 3rem;">
+                            <h3>WhatsApp</h3>
+                            <a href="https://wa.me/2349114614928" target="_blank" class="contact-link"
+                                style="font-size: 1.5rem; font-weight: 600;">09114614928</a>
+                            <p style="margin-top: 0.5rem; opacity: 0.8;">Direct message for quick consultations.</p>
+                        </div>
+
+                        <div style="margin-bottom: 3rem;">
+                            <h3>GitHub</h3>
+                            <a href="https://github.com/Emmixpro" target="_blank"
+                                class="contact-link">github.com/Emmixpro</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Emmanuel Obi .C — Full-Stack Web Developer & Designer</p>
+        </div>
+    </footer>
+
+    <script src="js/particles.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
